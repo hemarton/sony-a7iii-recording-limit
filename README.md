@@ -1,5 +1,14 @@
 # Recording Limit Unlock for Sony A7 III (macOS)
 
+> [!IMPORTANT]
+> **Works only with this combination:**
+> - **Camera:** Sony A7 III (ILCE-7M3), firmware 4.04. No other Sony camera, not even the A7R III, A7S III or A7 IV.
+> - **Computer:** a Mac with Apple silicon (M1 or newer), macOS 14 Sonoma or newer. Not Intel Macs, Windows or Linux.
+>
+> If either doesn't match, this tool is not for you.
+>
+> **Csak ezzel a párosítással működik:** Sony A7 III (ILCE-7M3) 4.04-es firmware-rel, és Apple chipes (M1 vagy újabb) Mac macOS 14 vagy újabb rendszerrel. Más kamerán, Intel Macen, Windowson és Linuxon nem működik.
+
 Raises the Sony A7 III (ILCE-7M3) video recording limit from 29m50s to 13h01m, using the camera's service mode. It comes as a Mac app with a step-by-step guide in English and Hungarian, and as the original command-line tool.
 
 This is a fork of [markwienands/sony-a7iii-recording-limit](https://github.com/markwienands/sony-a7iii-recording-limit). It adds the macOS app and fixes that were needed on a European A7 III (see [Changes in this fork](#changes-in-this-fork)).
@@ -123,7 +132,7 @@ MIT License, see [LICENSE](LICENSE). Bundled third-party components and their li
 
 ## Magyarul
 
-**Csak a Sony A7 III-hoz (ILCE-7M3).** Más Sony kamerával az eszköz nem működik, és nem is próbálkozik vele. A háttér: az EU vámszabályai szerint az a fényképezőgép, amely egyhuzamban legalább 30 percet tud rögzíteni, videokamerának számított, és magasabb vám terhelte, ezért a gyártók 30 perc alatt korlátozták a felvételt. A régebbi, telepíthető PlayMemories Camera appokat futtató Sony gépeken (nagyjából a 2016-ig megjelent modellek) ez az [OpenMemories-Tweak](https://github.com/ma1co/OpenMemories-Tweak) appal feloldható. A 2018-as A7 III már nem futtat ilyen appokat, de még azelőtt készült, hogy az EU megszüntette volna a videokamerák vámját, és a Sony szoftverfrissítéssel sem oldotta fel a korlátot. Ezért ez az eszköz a kamera szervizmódján keresztül csak a felvételi korlát beállítását módosítja.
+**Csak a Sony A7 III-hoz (ILCE-7M3) és Apple chipes Machez (M1 vagy újabb, macOS 14 vagy újabb).** Más Sony kamerával az eszköz nem működik, és nem is próbálkozik vele. A háttér: az EU vámszabályai szerint az a fényképezőgép, amely egyhuzamban legalább 30 percet tud rögzíteni, videokamerának számított, és magasabb vám terhelte, ezért a gyártók 30 perc alatt korlátozták a felvételt. A régebbi, telepíthető PlayMemories Camera appokat futtató Sony gépeken (nagyjából a 2016-ig megjelent modellek) ez az [OpenMemories-Tweak](https://github.com/ma1co/OpenMemories-Tweak) appal feloldható. A 2018-as A7 III már nem futtat ilyen appokat, de még azelőtt készült, hogy az EU megszüntette volna a videokamerák vámját, és a Sony szoftverfrissítéssel sem oldotta fel a korlátot. Ezért ez az eszköz a kamera szervizmódján keresztül csak a felvételi korlát beállítását módosítja.
 
 A Sony A7 III (ILCE-7M3) videófelvételi korlátját 29 perc 50 másodpercről 13 óra 1 percre emeli a kamera szervizmódján keresztül. **Nem hivatalos, nem a Sony terméke, és saját felelősségre használható.** Egy megszakított vagy hibás írás használhatatlanná teheti a kamerát, és érintheti a garanciát.
 
