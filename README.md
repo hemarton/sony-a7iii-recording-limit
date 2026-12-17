@@ -13,6 +13,8 @@ Raises the Sony A7 III (ILCE-7M3) video recording limit from 29m50s to 13h01m, u
 
 This is a fork of [markwienands/sony-a7iii-recording-limit](https://github.com/markwienands/sony-a7iii-recording-limit). It adds the macOS app and fixes that were needed on a European A7 III (see [Changes in this fork](#changes-in-this-fork)).
 
+<p align="center"><img src="docs/screenshot.png" width="720" alt="The app's Camera report screen after a read-only check: ILCE-7M3, region CX62201_CEC, current limit 00:29:50, proposed limit 13:01:00"></p>
+
 > [!WARNING]
 > **Unofficial and at your own risk.** An interrupted or wrong write could damage your camera's settings or make it unusable, and may affect your warranty. The settings copies this tool saves are not a guaranteed recovery. Not affiliated with or endorsed by Sony. If that is not acceptable, use an external HDMI recorder instead.
 
