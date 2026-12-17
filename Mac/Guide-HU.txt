@@ -1,9 +1,10 @@
-Recording Limit Unlock for Sony A7 III
+Recording Limit Unlock for Sony A7 III – Útmutató
 ILCE-7M3 • Firmware 4.04
-0.2   /   Kísérleti kiadás   /   Experimental build
+0.2   /   Kísérleti kiadás
 
-MAGYAR
+English version: Guide-EN.txt
 
+Követelmények
 Apple chipes Mac, macOS 14 vagy újabb. Az app tartalmazza a futtatáshoz szükséges összetevőket. Nincs szükség Terminálra. Az app bal alsó sarkában válthatsz nyelvet. Nem hivatalos, a Sonytól független szoftver. A hosszabbítást egy európai (CX62201_CEC) kamerán próbáltuk ki: utána 4K-ban egy órán túl is rögzített. A visszaállítást valódi kamerán még nem próbáltuk.
 
 Kipróbálás
@@ -23,23 +24,10 @@ Bizonytalan írás esetén hagyd a kamerát bekapcsolva és csatlakoztatva. Ne p
 Adatvédelem
 A helyi mentéseket az Utolsó mentés gombbal éred el. A /Users/Shared mappa A7-Limit- kezdetű almappái egyenként védettek. A fájlok a kamera sorozatszámát és más személyes adatot tartalmazhatnak. Ne oszd meg őket. A napló neve Session.txt, az ellenőrzőösszegeké SHA256.txt.
 
-ENGLISH
-
-Apple silicon, macOS 14 or newer. Open the app directly in Finder. All runtime components are bundled. Switch languages at lower left. This is an unofficial, experimental build, not affiliated with Sony. Extend was tested on one European camera (CX62201_CEC), which then recorded 4K past one hour. Undo has not been tried on a real camera.
-
-Choose Try a demo with the camera disconnected to rehearse Extend or Undo. No USB, passwords or backups are used in practice mode.
-
-For a real read-only session, confirm firmware 4.04 on the body. The app checks the settings version, not firmware itself. Fully charge the battery and follow the checklist. A card is not needed, because the settings are in the camera's own memory; if one is inserted, back it up first. Close Sony software and use one camera with a tested USB data cable in good condition, plugged directly into the Mac. Do not move the camera or the cable while the app is working. Enter your Mac password only in the "Recording Limit Unlock" password prompt. It passes the password straight to sudo and does not store it. The app unmounts the camera disks, temporarily enters service mode and saves two settings copies. If the camera is already connected, leave it connected. Stop after the report if you only want to inspect. At the end of every session the app unmounts the camera's drives (the built-in PMHOME drive and any cards) again, so macOS does not warn when you switch off. Switch off, wait ten seconds, then unplug.
-Tested configurations: ILCE-7M3, region CX62201_AP2 or CX62201_CEC, settings version 37114_13.2026020901 and 00:29:50. Other regions are uncertain. The stricter checks may reject a camera even when the original tool would proceed.
-
-An original limit enables Extend. An extended limit enables Undo. Either can follow the report directly, with the camera still connected. They require typed approval (EXTEND or UNDO), and the write session repeats every check before writing. A full settings block is sent with at most one extra save. A failed write can disable the camera or affect warranty coverage. The original author and this fork's author each reported success on one camera. Neither Undo nor the fallback save is hardware-proven. Undo only returns the limit to 00:29:50. Backups cannot guarantee recovery.
-Never interrupt a write. After successful read-back, the app asks for one restart and a final check. This proves the new limit survived switching off. Test an extension by recording for 35 minutes under supervision in the intended format and playing the clip back. Heat, power and storage still matter.
-If a write is uncertain, leave the camera powered on and connected. Do not retry or use Undo. Preserve logs and obtain qualified assistance. This app locks further operations for the Mac account in that situation.
-Last backup opens a private A7-Limit- folder under /Users/Shared. Each session has a separate folder. Keep the .bin files, Session.txt and SHA256.txt private. They may contain identifying information including your serial number.
-
-Sources and notices
-https://github.com/hemarton/sony-a7iii-recording-limit  (this fork, MIT)
+Források és közlemények
+https://github.com/hemarton/sony-a7iii-recording-limit  (ez a változat, MIT)
 https://github.com/markwienands/sony-a7iii-recording-limit  (7f9d9c0, MIT)
-https://github.com/ma1co/Sony-PMCA-RE  (a82f5ba, MIT, original project's patch)
-https://github.com/libusb/libusb/tree/v1.0.30  (LGPL 2.1, dynamically linked)
-Additional notices are bundled under Contents/Resources/Licenses. This build is ad hoc signed and has no Apple notarization: open it the first time with right-click → Open.
+https://github.com/ma1co/Sony-PMCA-RE  (a82f5ba, MIT, az eredeti projekt javításával)
+https://github.com/libusb/libusb/tree/v1.0.30  (LGPL 2.1, dinamikusan betöltve)
+https://github.com/simibac/ConfettiSwiftUI  (3.0.0, MIT)
+A további licencszövegek az appban, a Contents/Resources/Licenses mappában találhatók. Ez a kiadás ad hoc aláírású, az Apple nem hitelesítette: először jobb kattintással, a Megnyitás paranccsal indítsd el.

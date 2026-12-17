@@ -96,7 +96,7 @@ struct Guide: View {
                     }
                 }
                 Button {
-                    if let file = Bundle.main.url(forResource: "Guide", withExtension: "txt") { NSWorkspace.shared.open(file) }
+                    if let file = Bundle.main.url(forResource: hu ? "Guide-HU" : "Guide-EN", withExtension: "txt") { NSWorkspace.shared.open(file) }
                 } label: { Label(t("Help & sources", "Súgó és források"), systemImage: "questionmark.circle") }
                 Button { hu.toggle() } label: { Label(hu ? "English" : "Magyar", systemImage: "globe") }
             }.foregroundStyle(.white.opacity(0.86)).buttonStyle(.plain).padding(.bottom, 28)
