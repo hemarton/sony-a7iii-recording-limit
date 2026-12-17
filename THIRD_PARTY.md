@@ -1,6 +1,6 @@
 # Third-party code
 
-This project depends on [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), copyright (c) 2015 ma1co, MIT License. `setup.sh` downloads it at a pinned commit. The patch in `patches/` modifies a few lines of it, and parts of `reclimit.py` follow its approach and use its setting IDs and values:
+This project depends on [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), copyright (c) 2015 ma1co, MIT License. `setup.sh` and `Mac/bootstrap.sh` download it at a pinned commit. The patch in `patches/` modifies a few lines of it, and parts of `reclimit.py` follow its approach and use its setting IDs and values:
 
 > The MIT License (MIT)
 > 
@@ -26,16 +26,18 @@ This project depends on [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), c
 
 ## macOS app (`Mac/`)
 
-The downloadable app bundles a frozen Python helper (`CameraSession`). It contains the components below. `Mac/package.sh` copies each license text into the app, under `Contents/Resources/Licenses`. Exact build versions are in `Mac/build-pins.txt`.
+The downloadable app contains a frozen Python helper (`CameraSession`, built with PyInstaller) and the components below. `Mac/package.sh` copies each license text into the app, under `Contents/Resources/Licenses`; the texts not shipped by the packages themselves are kept in `Mac/licenses/`. The Python version is pinned in `Mac/bootstrap.sh`, the package versions in `Mac/build-pins.txt`.
 
 | Component | License | Source |
 |---|---|---|
 | Sony-PMCA-RE (patched, see above) | MIT | https://github.com/ma1co/Sony-PMCA-RE |
 | libusb 1.0.30 | LGPL 2.1 or later; a separate, dynamically loaded `libusb-1.0.dylib` that can be replaced | https://github.com/libusb/libusb/tree/v1.0.30 |
-| CPython 3.13 | PSF License | https://www.python.org |
-| OpenSSL 3 | Apache 2.0 | https://www.openssl.org |
-| xz / liblzma | 0BSD | https://tukaani.org/xz/ |
-| mpdecimal | BSD 2-Clause | https://www.bytereef.org/mpdecimal/ |
+| CPython 3.13.18 (python-build-standalone build, installed by uv) | PSF License | https://www.python.org, https://github.com/astral-sh/python-build-standalone |
+| bzip2, statically linked in CPython's `_bz2` module | bzip2 license (BSD-style) | https://sourceware.org/bzip2/ |
+| Expat 2.11.0, statically linked in CPython's `pyexpat` module | MIT | https://libexpat.github.io |
+| libffi, statically linked in CPython's `_ctypes` module | MIT | https://github.com/libffi/libffi |
+| xz / liblzma 5.8.5, statically linked in CPython's `_lzma` module | 0BSD | https://tukaani.org/xz/ |
+| mpdecimal, statically linked in CPython's `_decimal` module | BSD 2-Clause | https://www.bytereef.org/mpdecimal/ |
 | pyusb 1.3.1 | BSD 3-Clause | https://github.com/pyusb/pyusb |
 | pycryptodomex 3.24.2 | BSD 2-Clause and public domain | https://github.com/Legrandin/pycryptodome |
 | libusb-package 1.0.30.1 | Apache 2.0 | https://github.com/pyocd/libusb-package |
@@ -43,6 +45,7 @@ The downloadable app bundles a frozen Python helper (`CameraSession`). It contai
 | zipp 3.23.1 | MIT | https://github.com/jaraco/zipp |
 | PyInstaller 6.22.3 (bootloader) | GPL 2.0 or later, with an exception that allows distributing the built program under any license | https://github.com/pyinstaller/pyinstaller |
 | ConfettiSwiftUI 3.0.0 (unmodified copy in `Mac/ThirdParty/ConfettiSwiftUI`) | MIT | https://github.com/simibac/ConfettiSwiftUI |
-| pyinstaller-hooks-contrib | Apache 2.0 / GPL 2.0 | https://github.com/pyinstaller/pyinstaller-hooks-contrib |
+
+pyinstaller-hooks-contrib (Apache 2.0 / GPL 2.0) is used only while building; its license text is included anyway.
 
 No Sony firmware, Sony software or Sony settings data is included in this repository or in the app.

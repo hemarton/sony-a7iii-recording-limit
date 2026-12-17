@@ -30,4 +30,4 @@ https://github.com/markwienands/sony-a7iii-recording-limit  (7f9d9c0, MIT)
 https://github.com/ma1co/Sony-PMCA-RE  (a82f5ba, MIT, az eredeti projekt javításával)
 https://github.com/libusb/libusb/tree/v1.0.30  (LGPL 2.1, dinamikusan betöltve)
 https://github.com/simibac/ConfettiSwiftUI  (3.0.0, MIT)
-A további licencszövegek az appban, a Contents/Resources/Licenses mappában találhatók. Ez a kiadás ad hoc aláírású, az Apple nem hitelesítette: először jobb kattintással, a Megnyitás paranccsal indítsd el.
+A további licencszövegek az appban, a Contents/Resources/Licenses mappában találhatók. Ez a kiadás ad hoc aláírású, az Apple nem hitelesítette: ezért első indításkor a macOS letiltja. macOS 15 vagy újabb rendszeren kattints a Kész gombra, majd a Rendszerbeállítások → Adatvédelem és biztonság oldalon a Megnyitás mindenképp gombra, add meg a Mac jelszavadat, és kattints a Megnyitás gombra. macOS 14-en jobb kattintással válaszd a Megnyitás parancsot, majd kattints újra a Megnyitás gombra.

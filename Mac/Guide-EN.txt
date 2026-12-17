@@ -28,4 +28,4 @@ https://github.com/markwienands/sony-a7iii-recording-limit  (7f9d9c0, MIT)
 https://github.com/ma1co/Sony-PMCA-RE  (a82f5ba, MIT, original project's patch)
 https://github.com/libusb/libusb/tree/v1.0.30  (LGPL 2.1, dynamically linked)
 https://github.com/simibac/ConfettiSwiftUI  (3.0.0, MIT)
-Additional notices are bundled under Contents/Resources/Licenses. This build is ad hoc signed and has no Apple notarization: open it the first time with right-click → Open.
+Additional notices are bundled under Contents/Resources/Licenses. This build is ad hoc signed and has no Apple notarization: macOS blocks it the first time. On macOS 15 or newer: click Done, then in System Settings → Privacy & Security click Open Anyway, enter your Mac password and click Open. On macOS 14: right-click the app, choose Open, then Open again.
