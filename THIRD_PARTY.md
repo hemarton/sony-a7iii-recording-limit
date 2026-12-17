@@ -23,3 +23,26 @@ This project depends on [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), c
 > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
+
+## macOS app (`Mac/`)
+
+The downloadable app bundles a frozen Python helper (`CameraSession`). It contains the components below. `Mac/package.sh` copies each license text into the app, under `Contents/Resources/Licenses`. Exact build versions are in `Mac/build-pins.txt`.
+
+| Component | License | Source |
+|---|---|---|
+| Sony-PMCA-RE (patched, see above) | MIT | https://github.com/ma1co/Sony-PMCA-RE |
+| libusb 1.0.30 | LGPL 2.1 or later; a separate, dynamically loaded `libusb-1.0.dylib` that can be replaced | https://github.com/libusb/libusb/tree/v1.0.30 |
+| CPython 3.13 | PSF License | https://www.python.org |
+| OpenSSL 3 | Apache 2.0 | https://www.openssl.org |
+| xz / liblzma | 0BSD | https://tukaani.org/xz/ |
+| mpdecimal | BSD 2-Clause | https://www.bytereef.org/mpdecimal/ |
+| pyusb 1.3.1 | BSD 3-Clause | https://github.com/pyusb/pyusb |
+| pycryptodomex 3.24.2 | BSD 2-Clause and public domain | https://github.com/Legrandin/pycryptodome |
+| libusb-package 1.0.30.1 | Apache 2.0 | https://github.com/pyocd/libusb-package |
+| importlib_resources 6.5.2 | Apache 2.0 | https://github.com/python/importlib_resources |
+| zipp 3.23.1 | MIT | https://github.com/jaraco/zipp |
+| PyInstaller 6.22.3 (bootloader) | GPL 2.0 or later, with an exception that allows distributing the built program under any license | https://github.com/pyinstaller/pyinstaller |
+| ConfettiSwiftUI 3.0.0 (unmodified copy in `Mac/ThirdParty/ConfettiSwiftUI`) | MIT | https://github.com/simibac/ConfettiSwiftUI |
+| pyinstaller-hooks-contrib | Apache 2.0 / GPL 2.0 | https://github.com/pyinstaller/pyinstaller-hooks-contrib |
+
+No Sony firmware, Sony software or Sony settings data is included in this repository or in the app.

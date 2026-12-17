@@ -12,7 +12,8 @@ import traceback
 
 sys.dont_write_bytecode = True
 BASE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(BASE, 'Sony-PMCA-RE'))
+if not getattr(sys, 'frozen', False):
+    sys.path.insert(0, os.path.join(BASE, 'Sony-PMCA-RE'))
 
 from pmca.backup import BackupFile
 from pmca.usb import MscDevice
@@ -20,6 +21,8 @@ from pmca.usb.sony import (SonySenserAuthDevice, SonySenserCamera as C, SonySens
                            isSonyMscCamera, isSonySenserCamera)
 
 VENDOR, MSC_PRODUCT = 0x054c, 0x0c01
+# Some A7 III units enumerate in Mass Storage mode as 0x0c02 instead of 0x0c01.
+MSC_PRODUCTS = (0x0c01, 0x0c02)
 LIMIT_IDS = [0x003c0373, 0x003c0374, 0x003c0375]  # hours, minutes, seconds
 MODEL_ID, MODEL = 0x003e0005, b'ILCE-7M3'
 # The settings version from the known configuration (firmware 4.04).
@@ -128,6 +131,14 @@ def save(blob, tag):
     print('Saved %s (SHA-256 %s)' % (os.path.relpath(path, BASE), hashlib.sha256(blob).hexdigest()))
 
 
+def send_once(cam, out):
+    cam.dev.driver.backend.dev.default_timeout = 60000
+    cam.dev.approved = (2).to_bytes(4, 'little') + out
+    print('Writing. Do not touch the camera or cable...')
+    STATE['write_attempted'] = True
+    cam.setBackupPresetData(2, out)
+
+
 def change(cam, blob, old, new):
     build(blob, old, new)
     print('\nChange limit from %dh%02dm%02ds to %dh%02dm%02ds.' % (old + new))
@@ -142,11 +153,7 @@ def change(cam, blob, old, new):
         return
     save(fresh, 'before-write')
     out = build(fresh, old, new)  # repeats every check
-    cam.dev.driver.backend.dev.default_timeout = 60000
-    cam.dev.approved = (2).to_bytes(4, 'little') + out
-    print('Writing. Do not touch the camera or cable...')
-    STATE['write_attempted'] = True
-    cam.setBackupPresetData(2, out)
+    send_once(cam, out)
     back = cam.getBackupPresetData(True)
     drift = diffs(back, out)
     print('Bytes differing on read-back: %d' % drift)
@@ -169,7 +176,7 @@ def change(cam, blob, old, new):
           + '%dh %02dm %02ds' % limit(stored))
 
 
-def run(mode):
+def run(mode, desktop_session=None):
     if sys.platform != 'darwin':
         sys.exit('This script has only been used on macOS; stopping.')
     if os.geteuid() != 0:
@@ -186,13 +193,30 @@ def run(mode):
         return [ctx.openDevice(d) for d in ctx.listDevices(VENDOR) if isSonySenserCamera(d)]
 
     drivers = find_service()
+    if desktop_session is not None and drivers:
+        sys.exit('A service-mode camera was already connected. Start with one camera in Mass Storage.')
     if not drivers:
         ctx = MscContext()
-        found = [d for d in ctx.listDevices(VENDOR) if d.idProduct == MSC_PRODUCT]
-        if len(found) != 1:
-            sys.exit('Expected exactly one A7 III in Mass Storage mode, found %d.' % len(found))
-        drv = ctx.openDevice(found[0])
-        info = MscDevice(drv).getDeviceInfo()
+        from pmca.usb.driver.generic import GenericUsbException
+
+        def open_msc():
+            found = [d for d in ctx.listDevices(VENDOR) if d.idProduct in MSC_PRODUCTS]
+            if len(found) != 1:
+                sys.exit('Expected exactly one A7 III in Mass Storage mode, found %d.' % len(found))
+            drv = ctx.openDevice(found[0])
+            return drv, MscDevice(drv)
+
+        # On macOS the interface claim can fail while the disk eject is still
+        # settling. Nothing has reached the camera at that point, so reopen once.
+        try:
+            drv, msc = open_msc()
+        except GenericUsbException:
+            print('USB claim failed; reopening the camera once...', flush=True)
+            import gc
+            gc.collect()
+            time.sleep(3)
+            drv, msc = open_msc()
+        info = msc.getDeviceInfo()
         if not isSonyMscCamera(info):
             sys.exit('Not recognised as a Sony camera; stopping before service mode.')
         print('Switching to service mode...')
@@ -216,6 +240,8 @@ def run(mode):
         auth.authenticate()
         cam = C(GuardedDevice(drivers[0]))
         cam.readHasp()
+        if desktop_session is not None:
+            return desktop_session(cam)
         blob = cam.getBackupPresetData(True)
         save(blob, 'memory')
         print('--- camera memory ---')

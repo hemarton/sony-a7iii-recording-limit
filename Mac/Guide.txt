@@ -1,0 +1,45 @@
+Recording Limit Unlock for Sony A7 III
+ILCE-7M3 • Firmware 4.04
+0.2   /   Kísérleti kiadás   /   Experimental build
+
+MAGYAR
+
+Apple chipes Mac, macOS 14 vagy újabb. Az app tartalmazza a futtatáshoz szükséges összetevőket. Nincs szükség Terminálra. Az app bal alsó sarkában válthatsz nyelvet. Nem hivatalos, a Sonytól független szoftver. A hosszabbítást egy európai (CX62201_CEC) kamerán próbáltuk ki: utána 4K-ban egy órán túl is rögzített. A visszaállítást valódi kamerán még nem próbáltuk.
+
+Kipróbálás
+Hagyd a kamerát leválasztva. A kezdőoldalon a Kipróbálás menüben válassz hosszabbítást vagy visszaállítást. A demó minden eredménye minta. A demó nem használ USB-t, nem készít mentéseket, és nem kér jelszót.
+
+Kiolvasás
+1. A vázon ellenőrizd a 4.04-es firmware-t. Az alkalmazás a belső beállítások verzióját vizsgálja, a firmware-t külön nem olvassa ki. Ellenőrizd a teljes töltöttséget. Ha kártya van a gépben, előtte készíts róla mentést. Kártya nélkül is működik: a beállítások a kamera saját memóriájában vannak. Kövesd a képernyőn látható listát. Zárd be a Sony frissítőjét és a fotós alkalmazásokat is.
+2. Csak egy kamerát használj. Kipróbált, jó állapotú USB-adatkábellel, közvetlenül a Machez csatlakozz. Ha a kamera már csatlakoztatva van, hagyd úgy. Amíg a program dolgozik, ne mozgasd a kamerát és a kábelt. Az USB-eléréshez a „Recording Limit Unlock” ablak kéri a Mac rendszergazdai jelszavát. Jelszót csak ebbe az ablakba írj. Az ablak a jelszót közvetlenül a sudo parancsnak adja át, és nem tárolja. A program ideiglenesen szervizmódba lép, és két beállításmásolatot ment. A kiolvasás nem ír beállításokat a kamerába.
+3. Ellenőrizd a modellt, régiót, beállításverziót és az időkorlátot. A kipróbált beállítások: ILCE-7M3, CX62201_AP2 vagy CX62201_CEC régió, 37114_13.2026020901 beállításverzió és 00:29:50. Más régióban a működés bizonytalan. Miután a kiolvasás sikeresen befejeződött, az eredményoldalon megállhatsz. Minden művelet végén az app újra leválasztja a kamera meghajtóit (a beépített PMHOME-ot és a kártyákat), így a macOS nem figyelmeztet a kikapcsoláskor. Kikapcsolás után várj 10 másodpercet, csak utána húzd ki a kábelt.
+
+Módosítás és visszaállítás
+Teljes beállításblokkot ír, szükség esetén egy további mentéssel. A hibás írás használhatatlanná teheti a kamerát. Az eredeti szerző és ennek a változatnak a készítője egy-egy kamerán számolt be sikerről. A visszaállítás és a kiegészítő mentés valódi gépen nem igazolt. A biztonsági másolat nem garantálja a javíthatóságot.
+A 00:29:50 értéknél a hosszabbítás, 13:01:00 esetén a visszaállítás érhető el. Mindkét művelet közvetlenül a kiolvasás után indítható, a kamera csatlakoztatva maradhat. Szöveges jóváhagyás kell hozzá, és írás előtt a program az összes ellenőrzést megismétli. A megerősítő szó EXTEND vagy UNDO. A visszaállítás csak a felvételi időkorlátot állítja vissza. Nincs automatikus ismétlés vagy teljes mentés-visszatöltés.
+Írás közben ne mozgasd és ne érintsd meg a kamerát, a kábelt vagy a Mac fedelét. Sikeres mentés után a program egyetlen újraindítást és újabb kiolvasást kér: ez igazolja, hogy a beállítás kikapcsolás után is megmaradt. A hosszabbítást felügyelet mellett készült, visszajátszott 35 perces próba igazolhatja a használt videómódban. A melegedés, az áramellátás és a kártya továbbra is korlátozhatja a felvételt.
+Bizonytalan írás esetén hagyd a kamerát bekapcsolva és csatlakoztatva. Ne próbálkozz újra, ne indíts visszaállítást. Őrizd meg a naplót, kérj szakszerviztől segítséget. Az app ilyen esetben óvatosságból zárolja a további műveleteket az adott Mac-fiókban.
+
+Adatvédelem
+A helyi mentéseket az Utolsó mentés gombbal éred el. A /Users/Shared mappa A7-Limit- kezdetű almappái egyenként védettek. A fájlok a kamera sorozatszámát és más személyes adatot tartalmazhatnak. Ne oszd meg őket. A napló neve Session.txt, az ellenőrzőösszegeké SHA256.txt.
+
+ENGLISH
+
+Apple silicon, macOS 14 or newer. Open the app directly in Finder. All runtime components are bundled. Switch languages at lower left. This is an unofficial, experimental build, not affiliated with Sony. Extend was tested on one European camera (CX62201_CEC), which then recorded 4K past one hour. Undo has not been tried on a real camera.
+
+Choose Try a demo with the camera disconnected to rehearse Extend or Undo. No USB, passwords or backups are used in practice mode.
+
+For a real read-only session, confirm firmware 4.04 on the body. The app checks the settings version, not firmware itself. Fully charge the battery and follow the checklist. A card is not needed, because the settings are in the camera's own memory; if one is inserted, back it up first. Close Sony software and use one camera with a tested USB data cable in good condition, plugged directly into the Mac. Do not move the camera or the cable while the app is working. Enter your Mac password only in the "Recording Limit Unlock" password prompt. It passes the password straight to sudo and does not store it. The app unmounts the camera disks, temporarily enters service mode and saves two settings copies. If the camera is already connected, leave it connected. Stop after the report if you only want to inspect. At the end of every session the app unmounts the camera's drives (the built-in PMHOME drive and any cards) again, so macOS does not warn when you switch off. Switch off, wait ten seconds, then unplug.
+Tested configurations: ILCE-7M3, region CX62201_AP2 or CX62201_CEC, settings version 37114_13.2026020901 and 00:29:50. Other regions are uncertain. The stricter checks may reject a camera even when the original tool would proceed.
+
+An original limit enables Extend. An extended limit enables Undo. Either can follow the report directly, with the camera still connected. They require typed approval (EXTEND or UNDO), and the write session repeats every check before writing. A full settings block is sent with at most one extra save. A failed write can disable the camera or affect warranty coverage. The original author and this fork's author each reported success on one camera. Neither Undo nor the fallback save is hardware-proven. Undo only returns the limit to 00:29:50. Backups cannot guarantee recovery.
+Never interrupt a write. After successful read-back, the app asks for one restart and a final check. This proves the new limit survived switching off. Test an extension by recording for 35 minutes under supervision in the intended format and playing the clip back. Heat, power and storage still matter.
+If a write is uncertain, leave the camera powered on and connected. Do not retry or use Undo. Preserve logs and obtain qualified assistance. This app locks further operations for the Mac account in that situation.
+Last backup opens a private A7-Limit- folder under /Users/Shared. Each session has a separate folder. Keep the .bin files, Session.txt and SHA256.txt private. They may contain identifying information including your serial number.
+
+Sources and notices
+https://github.com/hemarton/sony-a7iii-recording-limit  (this fork, MIT)
+https://github.com/markwienands/sony-a7iii-recording-limit  (7f9d9c0, MIT)
+https://github.com/ma1co/Sony-PMCA-RE  (a82f5ba, MIT, original project's patch)
+https://github.com/libusb/libusb/tree/v1.0.30  (LGPL 2.1, dynamically linked)
+Additional notices are bundled under Contents/Resources/Licenses. This build is ad hoc signed and has no Apple notarization: open it the first time with right-click → Open.
