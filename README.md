@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **Works only with this combination:**
-> - **Camera:** Sony A7 III (ILCE-7M3), firmware 4.04. No other Sony camera, not even the A7R III, A7S III or A7 IV.
+> - **Camera:** Sony A7 III (ILCE-7M3), firmware 4.04. No other camera.
 > - **Computer:** a Mac with Apple silicon (M1 or newer), macOS 14 Sonoma or newer. Not Intel Macs, Windows or Linux.
 >
 > If either doesn't match, this tool is not for you.
