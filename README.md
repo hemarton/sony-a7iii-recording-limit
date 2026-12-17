@@ -7,7 +7,7 @@
 >
 > If either doesn't match, this tool is not for you.
 >
-> **Csak ezzel a párosítással működik:** Sony A7 III (ILCE-7M3) 4.04-es firmware-rel, és Apple chipes (M1 vagy újabb) Mac macOS 14 vagy újabb rendszerrel. Más kamerán, Intel Macen, Windowson és Linuxon nem működik.
+> `HU` **Csak ezzel a párosítással működik:** Sony A7 III (ILCE-7M3) 4.04-es firmware-rel, és Apple chipes (M1 vagy újabb) Mac macOS 14 vagy újabb rendszerrel. Más kamerán, Intel Macen, Windowson és Linuxon nem működik.
 
 Raises the Sony A7 III (ILCE-7M3) video recording limit from 29m50s to 13h01m, using the camera's service mode. It comes as a Mac app with a step-by-step guide in English and Hungarian, and as the original command-line tool.
 
